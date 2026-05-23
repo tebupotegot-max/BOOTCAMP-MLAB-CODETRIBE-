@@ -20,7 +20,15 @@
                 <a href="index.html" class="logo" aria-label="Tebu Thobejane — Home">
                     <img src="assets/images/logo.svg" alt="tebu. logo">
                 </a>
-                <ul class="nav-links">
+
+                <!-- Hamburger button (mobile only) -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html" class="active">About me</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
@@ -73,7 +81,7 @@
                             </li>
                             <li>
                                 <span class="label">Email</span>
-                                <span class="value">tebupotegot@gmail.com</span>
+                                <span class="value">4.tebupotegot@gmail.com</span>
                             </li>
                         </ul>
                     </aside>
@@ -169,7 +177,7 @@
                         <a href="https://twitter.com/" class="social-icon" aria-label="Twitter" title="Twitter">T</a>
                         <a href="https://facebook.com/" class="social-icon" aria-label="Facebook" title="Facebook">F</a>
                         <a href="https://instagram.com/" class="social-icon" aria-label="Instagram" title="Instagram">I</a>
-                        <a href="https://github.com/tebupotegot-max" class="social-icon" aria-label="GitHub" title="GitHub">G</a>
+                        <a href="https://github.com/tebupotegot-max" class="social-icon" target="_blank" aria-label="GitHub" title="GitHub">G</a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -179,7 +187,7 @@
                         <li><a href="about.html">About me</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                         <li><a href="mailto:4.tebupotegot@gmail.com">Email me</a></li>
-                        <li><a href="https://github.com/tebupotegot-max">GitHub</a></li>
+                        <li><a href="https://github.com/tebupotegot-max" target="_blank">GitHub</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -200,13 +208,23 @@
         </div>
     </footer>
 
-</body>
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.querySelector('.nav-links');
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-</script>
+    <!-- ===== Hamburger Script ===== -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
 
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+
+</body>
 </html>

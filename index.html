@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
 </head>
 <body>
 
@@ -22,12 +21,14 @@
                     <img src="assets/images/logo.svg" alt="tebu. logo">
                 </a>
 
-                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <!-- Hamburger button (mobile only) -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
                     <span></span>
                     <span></span>
                     <span></span>
-                    </button>
-                <ul class="nav-links">
+                </button>
+
+                <ul class="nav-links" id="nav-links">
                     <li><a href="index.html" class="active">Home</a></li>
                     <li><a href="about.html">About me</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
@@ -38,7 +39,7 @@
 
     <main>
 
-        <!-- ===== Hero Section: Video ===== -->
+       
         <section class="hero">
             <div class="container">
                 <div class="hero-frame">
@@ -51,7 +52,7 @@
             </div>
         </section>
 
-        <!-- ===== Bio Section ===== -->
+        
         <section class="bio">
             <div class="container">
                 <div class="bio-grid">
@@ -99,7 +100,7 @@
                         <a href="https://twitter.com/" class="social-icon" aria-label="Twitter" title="Twitter">T</a>
                         <a href="https://facebook.com/" class="social-icon" aria-label="Facebook" title="Facebook">F</a>
                         <a href="https://instagram.com/" class="social-icon" aria-label="Instagram" title="Instagram">I</a>
-                        <a href="https://github.com/tebupotegot-max" class="social-icon" aria-label="GitHub" title="GitHub">G</a>
+                        <a href="https://github.com/tebupotegot-max" class="social-icon" target="_blank" aria-label="GitHub" title="GitHub">G</a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -108,8 +109,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About me</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
-                        <li><a href="mailto:tebupotegot@gmail.com">Email me</a></li>
-                        <li><a href="https://github.com/tebupotegot-max">GitHub</a></li>
+                        <li><a href="mailto:4.tebupotegot@gmail.com">Email me</a></li>
+                        <li><a href="https://github.com/tebupotegot-max" target="_blank">GitHub</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -130,14 +131,24 @@
         </div>
     </footer>
 
-
+    <!-- ===== Hamburger Script ===== -->
     <script>
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.querySelector('.nav-links');
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-</script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
 
 </body>
 </html>

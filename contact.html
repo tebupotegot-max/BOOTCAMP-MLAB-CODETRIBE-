@@ -20,7 +20,15 @@
                 <a href="index.html" class="logo" aria-label="Tebu Thobejane — Home">
                     <img src="assets/images/logo.svg" alt="tebu. logo">
                 </a>
-                <ul class="nav-links">
+
+                <!-- Hamburger button (mobile only) -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About me</a></li>
                     <li><a href="contact.html" class="active">Contact Us</a></li>
@@ -49,15 +57,15 @@
                     <div class="contact-info">
                         <h2>How to reach me</h2>
                         <p>
-                            I'm based in Polokwane, Turfloop and most active on email and GitHub. For anything time-sensitive,
-                            a phone call is the fastest way to get a response.
+                            I'm based in Polokwane, Turfloop and most active on email and GitHub. For anything
+                            time-sensitive, a phone call is the fastest way to get a response.
                         </p>
 
-                        <a href="mailto:tebupotegot@gmail.com" class="contact-card">
+                        <a href="mailto:4.tebupotegot@gmail.com" class="contact-card">
                             <div class="contact-icon">✉</div>
                             <div>
                                 <span class="label">Email</span>
-                                <span class="value">tebupotegot@gmail.com</span>
+                                <span class="value">4.tebupotegot@gmail.com</span>
                             </div>
                         </a>
 
@@ -91,7 +99,7 @@
                         <h3>Send a message</h3>
                         <p>Fill in the form and I'll get back to you within 24–48 hours.</p>
 
-                        <form action="mailto:tebupotegot@gmail.com" method="post" enctype="text/plain">
+                        <form action="mailto:4.tebupotegot@gmail.com" method="post" enctype="text/plain">
                             <div class="field">
                                 <label for="name">Your name</label>
                                 <input type="text" id="name" name="name" placeholder="Jane Doe" required>
@@ -134,7 +142,7 @@
                         <a href="https://twitter.com/" class="social-icon" aria-label="Twitter" title="Twitter">T</a>
                         <a href="https://facebook.com/" class="social-icon" aria-label="Facebook" title="Facebook">F</a>
                         <a href="https://instagram.com/" class="social-icon" aria-label="Instagram" title="Instagram">I</a>
-                        <a href="https://github.com/tebupotegot-max" class="social-icon" aria-label="GitHub" title="GitHub">G</a>
+                        <a href="https://github.com/tebupotegot-max" class="social-icon" target="_blank" aria-label="GitHub" title="GitHub">G</a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -143,8 +151,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About me</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
-                        <li><a href="mailto:tebupotegot@gmail.com">Email me</a></li>
-                        <li><a href="https://github.com/tebupotegot-max">GitHub</a></li>
+                        <li><a href="mailto:4.tebupotegot@gmail.com">Email me</a></li>
+                        <li><a href="https://github.com/tebupotegot-max" target="_blank">GitHub</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -164,6 +172,24 @@
             </div>
         </div>
     </footer>
+
+    <!-- ===== Hamburger Script ===== -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
 
 </body>
 </html>
